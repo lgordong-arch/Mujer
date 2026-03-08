@@ -1,0 +1,14 @@
+ <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+
+<!-- pétalos -->
+<circle cx="50" cy="40" r="18" fill="#ff4d6d"/>
+<circle cx="35" cy="50" r="18" fill="#ff6b81"/>
+<circle cx="65" cy="50" r="18" fill="#ff6b81"/>
+
+<!-- centro -->
+<circle cx="50" cy="50" r="15" fill="#ff2e63"/>
+
+<!-- tallo -->
+<rect x="48" y="60" width="4" height="30" fill="green"/>
+
+</svg>

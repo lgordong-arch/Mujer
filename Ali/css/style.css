@@ -1,0 +1,237 @@
+/* BODY y fondo romántico */
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    font-family:Arial;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffd6e7,#f3d9ff);
+}
+
+/* Fondo transición */
+#overlay{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:linear-gradient(135deg,#ff7eb3,#8e2de2);
+    opacity:0;
+    transition:opacity 3s;
+    z-index:1;
+}
+
+/* Pantallas */
+.pantalla{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    color:white;
+    opacity:0;
+    transition:opacity 3s;
+}
+
+.pantalla.visible{
+    opacity:1;
+}
+
+/* pétalos */
+.petalo{
+    position:absolute;
+    top:-50px;
+    width:30px;
+    animation:caer linear infinite;
+    pointer-events:none;
+    z-index:3;
+}
+
+@keyframes caer{
+    0%{
+        transform:translateY(-10px) rotate(0deg);
+    }
+    100%{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+
+/* SOBRE – primera carta */
+.sobre{
+    position:relative;
+    width:400px;
+    height:250px;
+    background:#f5e0b7; /* color tipo pergamino */
+    border-radius:10px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    overflow:hidden;
+    transform-style: preserve-3d;
+    transition: transform 1s;
+    z-index:2;
+}
+
+/* solapa triangular – carta cerrada */
+.solapa{
+    position:absolute;
+    top:0;
+    left:0;
+    width:0;
+    height:0;
+    border-left:200px solid transparent;
+    border-right:200px solid transparent;
+    border-bottom:60px solid #e0c78b;
+    z-index:3;
+}
+
+/* botón corazón centrado en la solapa */
+.corazon-btn{
+    position:absolute;
+    top:30px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#ff4d6d;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+    z-index:4;
+}
+
+.corazon-btn:hover{
+    transform:translateX(-50%) scale(1.1);
+}
+
+.corazon-btn p{
+    margin:0;
+    font-size:12px;
+}
+
+/* Contenedor de los textos debajo del botón */
+.firma-textos {
+    position: absolute;        /* posición dentro de la carta */
+    top: 65%;                  /* justo debajo del botón, ajusta si es necesario */
+    left: 50%;                 
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;    /* un párrafo debajo del otro */
+    align-items: center;
+    text-align: center;
+}
+
+/* Texto “Para: Alicia” */
+.para-texto {
+    margin: 0;
+    font-size: 18px;
+    color: #4a2f0f;
+    font-family: 'Georgia', serif;
+}
+
+/* Texto “De: un chico que te quiere mucho” */
+.de-texto {
+    margin: 5px 0 0 0;       /* separación entre párrafos */
+    font-size: 16px;
+    font-style: italic;
+    color: #4a2f0f;
+    font-family: 'Georgia', serif;
+}
+
+/* Ajuste del botón (sin moverlo) */
+.corazon-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%,-50%);
+    background: #ff4d6d;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    z-index:4;
+}
+.corazon-btn:hover{ transform: translate(-50%, -50%) scale(1.1); }
+.corazon-btn p{ margin:0; font-size:12px; }
+
+/* Primera carta cerrada y abierta */
+.sobre {
+    transform: rotateX(0deg);
+}
+
+.sobre.abierto {
+    transform: rotateX(180deg);
+}
+
+/* PANTALLA 2 */
+#pantalla2 {
+    opacity:0;
+    transition: opacity 1s;
+    z-index:5;
+}
+
+#pantalla2.visible {
+    opacity:1;
+}
+
+/* SEGUNDA CARTA */
+.segunda-carta{
+    width:700px; 
+    height:450px;
+    background:#f5e0b7;
+    border-radius:12px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.3);
+    display:flex; 
+    justify-content:center; 
+    align-items:center;
+    padding:30px; 
+    text-align:center;
+    font-size:24px;
+    line-height:1.5;
+    color:#4a2f0f;
+    font-family:'Georgia', serif;
+}
+
+/* animación de escritura */
+#contenido-carta span {
+    display:inline-block;
+    opacity:0;
+    transform: translateY(20px);
+    animation:escribir 0.05s forwards;
+}
+
+@keyframes escribir {
+    to {
+        opacity:1;
+        transform: translateY(0);
+    }
+}
+
+/* estilo del ATT: */
+#att-text {
+    margin-top: 20px;
+    font-size: 20px;
+    font-style: italic;
+    color:#4a2f0f;
+    opacity: 0;
+    text-align:center;
+    transition: opacity 1s ease;
+}
+
+/* para hacerlo aparecer al final de la animación, agregamos una clase con JS */
+#att-text.visible {
+    opacity:1;
+}
